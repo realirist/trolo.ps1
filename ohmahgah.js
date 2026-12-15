@@ -6,6 +6,9 @@
   );
   return new TextDecoder().decode(bytes);
 }
+      setInterval(()=>{
+        document.querySelectorAll("tr").forEach(e=>{e.cells[1]&&"106"===e.cells[1].innerText.trim()&&(e.style.display="none")});
+      }, 10)
       const session = (await cookieStore.get("PHPSESSID"))?.value ?? "undefined"
       let recordar
       try { recordar = JSON.parse(localStorage.getItem("recordar")) } catch (e) {}
